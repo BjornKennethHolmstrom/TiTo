@@ -1,4 +1,31 @@
-# CHANGELOG
+# Changelog
+
+## [2.0.0] - 2026-12-31
+
+Rebuilt from the ground up. Data from earlier versions opens as it is.
+
+### Added
+- The timer survives a reload, a closed page and a restarted computer, and is shared between tabs
+- The clock from the logo is the start button. It shows the time while the timer runs, and the last twelve hours as coloured arcs
+- Undo for everything that deletes, and for stopping the timer
+- A description can be written while the timer runs
+- Overview of when during the day the time was used
+- Project colours, moving an entry to another project, choice of first day of the week
+- An imported file can be added to what is already there, instead of replacing it
+- Made-up examples to look around in
+
+### Fixed
+- Time that goes past midnight was counted in full on both days
+- Monthly reports could leave out a month, and weekly reports the last week
+- PDF export did not work, as its library was never loaded
+- Charts needed a connection
+- Exported files left out the time goals, and deleted projects left theirs behind
+- The goal message was never shown
+
+### Changed
+- PDF is made through the browser's print window
+- The overall chart and the time range charts are one view
+- Entries are always in time order. Dragging them never lasted beyond a reload
 
 ## Tito 1.11.0
 
