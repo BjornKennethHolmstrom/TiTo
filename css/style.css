@@ -80,7 +80,7 @@ main:focus, main:focus-visible { outline: none; }
 #note p { background: var(--pick); padding: 9px 14px; border-radius: 4px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 22px; }
 .note { color: var(--soft); font-size: .95rem; }
 main { flex: 1; } #foot { margin-top: 44px; padding-top: 14px; border-top: 1px solid var(--line); }
-.two { display: grid; grid-template-columns: minmax(290px, 400px) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+.two { display: grid; grid-template-columns: clamp(270px, 29%, 400px) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
 
 .projects h1 { font-size: 1.3rem; margin-bottom: 10px; }
 .project { border-radius: 4px; position: relative; } .project .line { gap: 0; }
@@ -96,6 +96,7 @@ main { flex: 1; } #foot { margin-top: 44px; padding-top: 14px; border-top: 1px s
 .colours { display: flex; flex-wrap: wrap; gap: 6px; } .colours legend, fieldset > legend { margin-bottom: 5px; } .colours label { display: block; position: relative; cursor: pointer; } .colours input { position: absolute; opacity: 0; inset: 0; margin: 0; } .colours i { display: block; width: 32px; height: 32px; border-radius: 50%; border: 3px solid transparent; background-clip: padding-box !important; } .colours :checked + i { border-color: var(--ink); } .colours :focus-visible + i { outline: 3px solid var(--tick); outline-offset: 2px; }
 .fields { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; } .fields label { display: grid; gap: 3px; } .unit { display: flex; align-items: center; gap: 7px; } .unit input { width: 90px; }
 
+.entries, .charts > section { container-type: inline-size; }
 .entries > header { flex-wrap: wrap; margin-bottom: 8px; } .entries h1 { display: flex; align-items: center; gap: 11px; overflow-wrap: anywhere; } .entries h1 .dot { width: 18px; height: 18px; }
 .entries h2 { padding: 18px 0 5px; border-bottom: 1px solid var(--line); } .entries h2 span:last-child { font-variant-numeric: tabular-nums; }
 .entry { display: grid; grid-template-columns: auto 92px minmax(0, 1fr) auto auto; gap: 4px 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line); }
@@ -135,14 +136,19 @@ body[data-view=data] .two { grid-template-columns: repeat(auto-fit, minmax(min(1
 dialog { border: 0; border-radius: 8px; background: var(--paper); color: var(--ink); padding: 26px; max-width: min(540px, calc(100vw - 28px)); } dialog::backdrop { background: #0a1a26a6; } dialog p { margin-bottom: 20px; font-size: 1.1rem; }
 #paper { display: none; }
 
+/* Where the column is narrow, whatever the screen, an entry takes two rows and a bar goes under its name. */
+@container (max-width: 640px) {
+  .entry { grid-template-columns: minmax(0, 1fr) auto auto; } .entry output { grid-column: 2 / -1; padding-right: 4px; } .entry .what { grid-column: 1; margin-left: -9px; width: calc(100% + 9px); }
+}
+@container (max-width: 520px) {
+  .bars li { grid-template-columns: minmax(0, 1fr) 62px 48px; gap: 2px 10px; padding: 5px 0; } .bars .track { grid-column: 1 / -1; grid-row: 2; height: 14px; } .bars .total .track { display: none; }
+}
 @media (max-width: 1180px) { body { grid-template-columns: 280px minmax(0, 1fr); } .rail { padding: 16px 20px 24px; } #elapsed { font-size: 2.8rem; } body[data-view=time] .two { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 1040px) { .two { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) {
   body { display: block; } .rail { position: static; height: auto; display: grid; grid-template-columns: minmax(130px, 42%) minmax(0, 1fr); gap: 0 18px; padding: 12px 16px 18px; overflow: visible; }
   .brand { grid-column: 1 / -1; margin-bottom: 10px; } .timing { margin: 0; align-content: center; text-align: left; } #elapsed { font-size: clamp(2rem, 11vw, 3rem); } #goText { min-width: 0; font-size: 1.08rem; padding: 6px 18px; }
   #nav { padding-top: 12px; margin-bottom: 18px; gap: 0 18px; } #nav a { font-size: 1rem; }
-  .entry { grid-template-columns: minmax(0, 1fr) auto auto; } .entry output { grid-column: 2 / -1; padding-right: 4px; } .entry .what { grid-column: 1; margin-left: -9px; width: calc(100% + 9px); }
-  .bars li { grid-template-columns: minmax(0, 1fr) 62px 48px; gap: 2px 10px; padding: 5px 0; } .bars .track { grid-column: 1 / -1; grid-row: 2; height: 14px; } .bars .total .track { display: none; }
   .band, .scale { grid-template-columns: 78px minmax(0, 1fr) 42px; gap: 8px; } .when { font-size: .82rem; } .days .num { font-size: .9rem; }
 }
 @media (max-width: 380px) { .rail { grid-template-columns: 128px minmax(0, 1fr); gap: 0 12px; } }
